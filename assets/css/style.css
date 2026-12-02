@@ -427,7 +427,12 @@ tr.is-sub td { background: var(--paper); }
 .bracket { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 0; margin-top: 1.25rem; }
 .bk-col { display: grid; gap: 1rem; }
 .bk-col-title { font: 600 .95rem var(--f-head); color: var(--ink-2); margin: .25rem 0 -.4rem; }
-.bk-match { background: var(--white); border: 1px solid var(--line); padding: .9rem 1rem;
+.bk-match { --bk-line: var(--line); --bk-bw: 1px;
+  background:
+    linear-gradient(to bottom left, transparent calc(50% - var(--bk-bw)), var(--bk-line) calc(50% - var(--bk-bw)), var(--bk-line) calc(50% + var(--bk-bw)), transparent calc(50% + var(--bk-bw))) top right / var(--cut) var(--cut) no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - var(--bk-bw)), var(--bk-line) calc(50% - var(--bk-bw)), var(--bk-line) calc(50% + var(--bk-bw)), transparent calc(50% + var(--bk-bw))) bottom left / var(--cut) var(--cut) no-repeat,
+    var(--white);
+  border: var(--bk-bw) solid var(--bk-line); padding: .9rem 1rem;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
 .bk-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: 0 0 .6rem; font: 600 .95rem var(--f-head); }
 .bk-team { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; padding: .6rem .8rem; background: var(--surface-2); border-left: 3px solid var(--deep-line); }
@@ -437,9 +442,14 @@ tr.is-sub td { background: var(--paper); }
 .bk-team.is-win { border-left-color: var(--cyan); }
 .bk-team.is-win span { color: var(--heading); }
 .bk-team.is-lose { opacity: .6; }
-.bk-final { border-color: #E3B341; box-shadow: inset 0 0 0 1px #E3B341; }
+.bk-final { --bk-line: #E3B341; --bk-bw: 2px; }
 .bk-final .bk-head::before { content: "🏆"; }
-.bk-live { border-color: var(--cyan); }
+.bk-live { --bk-line: var(--cyan); }
+/* คอลัมน์รอบชิง: กล่องชิงชนะเลิศอยู่กลางคอลัมน์พอดี เส้นจากรอบรองชี้เข้ากลางกล่อง ชิงอันดับ 3 อยู่ด้านล่าง */
+.bk-col-final { align-self: stretch; grid-template-rows: 1fr auto 1fr; }
+.bk-final-wrap { position: relative; }
+.bk-final-wrap > .bk-col-title { position: absolute; left: 0; bottom: 100%; margin: 0 0 .4rem; }
+.bk-third-wrap { align-self: start; display: grid; gap: 1rem; }
 .bk-lines { align-self: stretch; display: flex; align-items: center; }
 .bk-lines span { display: block; width: 100%; height: 50%; border: 2px solid var(--cyan); border-left: 0; position: relative; }
 .bk-lines span::after { content: ""; position: absolute; right: -14px; top: 50%; width: 14px; border-top: 2px solid var(--cyan); }
@@ -493,6 +503,9 @@ tr.is-sub td { background: var(--paper); }
   .group-grid, .podium, .slot-board { grid-template-columns: 1fr; }
   .bracket { grid-template-columns: 1fr; gap: 1.5rem; }
   .bk-lines { display: none; }
+  .bk-col-final { grid-template-rows: none; }
+  .bk-spacer { display: none; }
+  .bk-final-wrap > .bk-col-title { position: static; display: block; margin: 0 0 .6rem; }
 }
 @media (max-width: 760px) {
   .grid-2 { grid-template-columns: 1fr; }
